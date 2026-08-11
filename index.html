@@ -1,421 +1,415 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2870
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+<!DOCTYPE html>
+import React, { useEffect, useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { Globe, ArrowRight, Instagram, Twitter, ArrowUpRight } from 'lucide-react';
 
-\f0\fs24 \cf0 import React, \{ useEffect, useRef \} from 'react';\
-import \{ motion, useInView \} from 'framer-motion';\
-import \{ Globe, ArrowRight, Instagram, Twitter, ArrowUpRight \} from 'lucide-react';\
-\
-// ==========================================\
-// GLOBAL STYLES (Injected directly)\
-// ==========================================\
-const GlobalStyles = () => (\
-  <style>\{`\
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');\
-\
-    /* Global Overrides */\
-    body \{\
-      background-color: #000;\
-      color: #fff;\
-      -webkit-font-smoothing: antialiased;\
-      margin: 0;\
-      padding: 0;\
-    \}\
-\
-    /* Liquid Glass Custom Component */\
-    .liquid-glass \{\
-      background: rgba(255, 255, 255, 0.01);\
-      background-blend-mode: luminosity;\
-      backdrop-filter: blur(4px);\
-      -webkit-backdrop-filter: blur(4px);\
-      border: none;\
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);\
-      position: relative;\
-      overflow: hidden;\
-    \}\
-\
-    .liquid-glass::before \{\
-      content: '';\
-      position: absolute;\
-      inset: 0;\
-      border-radius: inherit;\
-      padding: 1.4px;\
-      background: linear-gradient(\
-        180deg,\
-        rgba(255, 255, 255, 0.45) 0%,\
-        rgba(255, 255, 255, 0.15) 20%,\
-        rgba(255, 255, 255, 0) 40%,\
-        rgba(255, 255, 255, 0) 60%,\
-        rgba(255, 255, 255, 0.15) 80%,\
-        rgba(255, 255, 255, 0.45) 100%\
-      );\
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);\
-      -webkit-mask-composite: xor;\
-      mask-composite: exclude;\
-      pointer-events: none;\
-    \}\
-  `\}</style>\
-);\
-\
-// ==========================================\
-// SECTION 1: HERO\
-// ==========================================\
-const HeroSection = () => \{\
-  const videoRef = useRef<HTMLVideoElement>(null);\
-\
-  useEffect(() => \{\
-    const video = videoRef.current;\
-    if (!video) return;\
-    let animationFrame: number;\
-\
-    const fadeTo = (targetOpacity: number, duration: number = 500) => \{\
-      const startOpacity = parseFloat(video.style.opacity || '0');\
-      const startTime = performance.now();\
-      \
-      const animate = (time: number) => \{\
-        const elapsed = time - startTime;\
-        const progress = Math.min(elapsed / duration, 1);\
-        video.style.opacity = (startOpacity + (targetOpacity - startOpacity) * progress).toString();\
-        if (progress < 1) \{\
-          animationFrame = requestAnimationFrame(animate);\
-        \}\
-      \};\
-      animationFrame = requestAnimationFrame(animate);\
-    \};\
-\
-    const handleCanPlay = () => \{\
-      video.play();\
-      fadeTo(1, 500);\
-    \};\
-\
-    const handleTimeUpdate = () => \{\
-      if (video.duration - video.currentTime <= 0.55) \{\
-        fadeTo(0, 500);\
-      \}\
-    \};\
-\
-    const handleEnded = () => \{\
-      video.style.opacity = '0';\
-      setTimeout(() => \{\
-        video.currentTime = 0;\
-        video.play();\
-        fadeTo(1, 500);\
-      \}, 100);\
-    \};\
-\
-    video.addEventListener('canplay', handleCanPlay);\
-    video.addEventListener('timeupdate', handleTimeUpdate);\
-    video.addEventListener('ended', handleEnded);\
-\
-    return () => \{\
-      cancelAnimationFrame(animationFrame);\
-      video.removeEventListener('canplay', handleCanPlay);\
-      video.removeEventListener('timeupdate', handleTimeUpdate);\
-      video.removeEventListener('ended', handleEnded);\
-    \};\
-  \}, []);\
-\
-  return (\
-    <section className="min-h-screen relative flex flex-col overflow-hidden">\
-      <video\
-        ref=\{videoRef\}\
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4"\
-        className="absolute inset-0 w-full h-full object-cover object-bottom"\
-        style=\{\{ opacity: 0 \}\}\
-        muted\
-        autoPlay\
-        playsInline\
-        preload="auto"\
-      />\
-\
-      \{/* Navbar */\}\
-      <nav className="relative z-20 px-6 py-6">\
-        <div className="liquid-glass rounded-full max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">\
-          <div className="flex items-center">\
-            <Globe className="w-6 h-6 text-white" />\
-            <span className="ml-2 text-white font-semibold text-lg">Aura</span>\
-            <div className="hidden md:flex gap-8 ml-8">\
-              <a href="#features" className="text-white/80 hover:text-white text-sm font-medium transition-colors">Features</a>\
-              <a href="#assessment" className="text-white/80 hover:text-white text-sm font-medium transition-colors">Assessment</a>\
-              <a href="#about" className="text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>\
-            </div>\
-          </div>\
-          <div className="flex items-center gap-6">\
-            <button className="text-white text-sm font-medium hover:text-white/80 transition-colors">Sign Up</button>\
-            <button className="liquid-glass rounded-full px-6 py-2 text-white text-sm font-medium hover:bg-white/5 transition-colors">Login</button>\
-          </div>\
-        </div>\
-      </nav>\
-\
-      \{/* Hero Content */\}\
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-12 text-center -translate-y-[20%]">\
-        <h1 className="text-7xl md:text-8xl lg:text-9xl text-white tracking-tight whitespace-nowrap font-['Instrument_Serif']">\
-          Understand it then <em className="italic text-white/80">connect</em>.\
-        </h1>\
-        \
-        <div className="mt-8 max-w-xl w-full liquid-glass rounded-full pl-6 pr-2 py-2 flex items-center gap-3">\
-          <input \
-            type="email" \
-            placeholder="Enter email to start assessment" \
-            className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-white/40 text-sm"\
-          />\
-          <button className="bg-white rounded-full p-3 text-black hover:scale-105 transition-transform">\
-            <ArrowRight className="w-5 h-5" />\
-          </button>\
-        </div>\
-\
-        <p className="mt-6 max-w-lg text-white/80 text-sm leading-relaxed px-4">\
-          Discover your true nature through our deep psychology test. Meet an AI companion tailored to your emotions\'97ready to listen, guide, and welcome you home.\
-        </p>\
-\
-        <button className="mt-8 liquid-glass rounded-full px-8 py-3 text-white text-sm font-medium hover:bg-white/5 transition-colors">\
-          Take the Assessment\
-        </button>\
-      </div>\
-\
-      \{/* Social Icons */\}\
-      <div className="relative z-10 flex justify-center gap-4 pb-12">\
-        <button className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all">\
-          <Instagram className="w-5 h-5" />\
-        </button>\
-        <button className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all">\
-          <Twitter className="w-5 h-5" />\
-        </button>\
-        <button className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all">\
-          <Globe className="w-5 h-5" />\
-        </button>\
-      </div>\
-    </section>\
-  );\
-\};\
-\
-// ==========================================\
-// SECTION 2: ABOUT\
-// ==========================================\
-const AboutSection = () => \{\
-  const ref = useRef(null);\
-  const isInView = useInView(ref, \{ once: true, margin: "-100px" \});\
-\
-  return (\
-    <section ref=\{ref\} className="bg-black pt-32 md:pt-44 pb-10 md:pb-14 px-6 overflow-hidden relative">\
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.03)_0%,_transparent_70%)] pointer-events-none" />\
-      \
-      <div className="max-w-6xl mx-auto relative z-10">\
-        <motion.p \
-          initial=\{\{ opacity: 0, y: 20 \}\}\
-          animate=\{isInView ? \{ opacity: 1, y: 0 \} : \{ opacity: 0, y: 20 \}\}\
-          transition=\{\{ duration: 0.6 \}\}\
-          className="text-white/40 text-sm tracking-widest uppercase mb-6"\
-        >\
-          About Us\
-        </motion.p>\
-        \
-        <motion.h2 \
-          initial=\{\{ opacity: 0, y: 40 \}\}\
-          animate=\{isInView ? \{ opacity: 1, y: 0 \} : \{ opacity: 0, y: 40 \}\}\
-          transition=\{\{ duration: 0.8, delay: 0.1 \}\}\
-          className="text-4xl md:text-6xl lg:text-7xl text-white leading-[1.1] tracking-tight font-['Instrument_Serif']"\
-        >\
-          Pioneering <em className="italic text-white/60">empathy</em> for <br className="hidden md:block" />\
-          minds that <em className="italic text-white/60">feel, reflect, and heal.</em>\
-        </motion.h2>\
-      </div>\
-    </section>\
-  );\
-\};\
-\
-// ==========================================\
-// SECTION 3: FEATURED VIDEO\
-// ==========================================\
-const FeaturedVideoSection = () => \{\
-  const ref = useRef(null);\
-  const isInView = useInView(ref, \{ once: true, margin: "-100px" \});\
-\
-  return (\
-    <section ref=\{ref\} className="bg-black pt-6 md:pt-10 pb-20 md:pb-32 px-6 overflow-hidden flex justify-center">\
-      <motion.div \
-        initial=\{\{ opacity: 0, y: 60 \}\}\
-        animate=\{isInView ? \{ opacity: 1, y: 0 \} : \{ opacity: 0, y: 60 \}\}\
-        transition=\{\{ duration: 0.9 \}\}\
-        className="max-w-6xl w-full rounded-3xl overflow-hidden aspect-video relative"\
-      >\
-        <video\
-          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260402_054547_9875cfc5-155a-4229-8ec8-b7ba7125cbf8.mp4"\
-          className="w-full h-full object-cover"\
-          muted autoPlay loop playsInline preload="auto"\
-        />\
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />\
-        \
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 flex flex-col md:flex-row items-end justify-between gap-6">\
-          <div className="liquid-glass rounded-2xl p-6 md:p-8 max-w-md w-full">\
-            <p className="text-white/50 text-xs tracking-widest uppercase mb-3">Our Approach</p>\
-            <p className="text-white text-sm md:text-base leading-relaxed">\
-              We believe in the power of psychological attunement. Every answer you give shapes a companion that understands your joy, sadness, and every emotion in between.\
-            </p>\
-          </div>\
-          <motion.button \
-            whileHover=\{\{ scale: 1.05 \}\}\
-            whileTap=\{\{ scale: 0.95 \}\}\
-            className="liquid-glass rounded-full px-8 py-3 text-white text-sm font-medium w-full md:w-auto"\
-          >\
-            Explore more\
-          </motion.button>\
-        </div>\
-      </motion.div>\
-    </section>\
-  );\
-\};\
-\
-// ==========================================\
-// SECTION 4: PHILOSOPHY\
-// ==========================================\
-const PhilosophySection = () => \{\
-  const ref = useRef(null);\
-  const isInView = useInView(ref, \{ once: true, margin: "-100px" \});\
-\
-  return (\
-    <section ref=\{ref\} className="bg-black py-28 md:py-40 px-6 overflow-hidden flex justify-center">\
-      <div className="max-w-6xl w-full">\
-        <motion.h2 \
-          initial=\{\{ opacity: 0, y: 40 \}\}\
-          animate=\{isInView ? \{ opacity: 1, y: 0 \} : \{ opacity: 0, y: 40 \}\}\
-          transition=\{\{ duration: 0.8 \}\}\
-          className="text-5xl md:text-7xl lg:text-8xl text-white tracking-tight mb-16 md:mb-24 font-['Instrument_Serif']"\
-        >\
-          Empathy <em className="italic text-white/40">x</em> Vision\
-        </motion.h2>\
-\
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">\
-          <motion.div \
-            initial=\{\{ opacity: 0, x: -40 \}\}\
-            animate=\{isInView ? \{ opacity: 1, x: 0 \} : \{ opacity: 0, x: -40 \}\}\
-            transition=\{\{ duration: 0.8, delay: 0.2 \}\}\
-            className="rounded-3xl overflow-hidden aspect-[4/3] w-full"\
-          >\
-            <video\
-              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4"\
-              className="w-full h-full object-cover"\
-              muted autoPlay loop playsInline preload="auto"\
-            />\
-          </motion.div>\
-\
-          <motion.div \
-            initial=\{\{ opacity: 0, x: 40 \}\}\
-            animate=\{isInView ? \{ opacity: 1, x: 0 \} : \{ opacity: 0, x: 40 \}\}\
-            transition=\{\{ duration: 0.8, delay: 0.3 \}\}\
-            className="flex flex-col gap-8 md:gap-12"\
-          >\
-            <div>\
-              <p className="text-white/40 text-xs tracking-widest uppercase mb-4">A Companion for Every Emotion</p>\
-              <p className="text-white/70 text-base md:text-lg leading-relaxed">\
-                Whether you are happy, excited, overthinking, or depressed, your personalized AI agent adapts to your emotional state, providing a safe, judgment-free space to share and heal.\
-              </p>\
-            </div>\
-            \
-            <div className="w-full h-px bg-white/10" />\
-            \
-            <div>\
-              <p className="text-white/40 text-xs tracking-widest uppercase mb-4">Seamless Integration</p>\
-              <p className="text-white/70 text-base md:text-lg leading-relaxed">\
-                Your companion doesn't just chat. It connects with your smart home to greet you, monitors your daily activities for holistic well-being, and guides you toward a balanced life.\
-              </p>\
-            </div>\
-          </motion.div>\
-        </div>\
-      </div>\
-    </section>\
-  );\
-\};\
-\
-// ==========================================\
-// SECTION 5: SERVICES\
-// ==========================================\
-const ServicesSection = () => \{\
-  const ref = useRef(null);\
-  const isInView = useInView(ref, \{ once: true, margin: "-100px" \});\
-\
-  const cards = [\
-    \{\
-      video: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4",\
-      tag: "Assessment",\
-      title: "Deep Personalization",\
-      description: "Answer curated psychological questions to forge an AI\'97male or female\'97perfectly aligned with your unique personality and emotional needs."\
-    \},\
-    \{\
-      video: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4",\
-      tag: "Integration",\
-      title: "Proactive Companionship",\
-      description: "From location-based smart home greetings to daily activity tracking, your companion is deeply integrated into your life to look out for you."\
-    \}\
-  ];\
-\
-  return (\
-    <section ref=\{ref\} className="bg-black py-28 md:py-40 px-6 overflow-hidden relative flex justify-center">\
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.02)_0%,_transparent_60%)] pointer-events-none" />\
-      \
-      <div className="max-w-6xl w-full relative z-10">\
-        <motion.div \
-          initial=\{\{ opacity: 0, y: 30 \}\}\
-          animate=\{isInView ? \{ opacity: 1, y: 0 \} : \{ opacity: 0, y: 30 \}\}\
-          transition=\{\{ duration: 0.7 \}\}\
-          className="flex items-center justify-between mb-12 md:mb-16"\
-        >\
-          <h2 className="text-3xl md:text-5xl text-white tracking-tight font-['Instrument_Serif']">What we offer</h2>\
-          <span className="text-white/40 text-sm hidden md:block uppercase tracking-widest">Our services</span>\
-        </motion.div>\
-\
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">\
-          \{cards.map((card, idx) => (\
-            <motion.div\
-              key=\{idx\}\
-              initial=\{\{ opacity: 0, y: 50 \}\}\
-              animate=\{isInView ? \{ opacity: 1, y: 0 \} : \{ opacity: 0, y: 50 \}\}\
-              transition=\{\{ duration: 0.8, delay: idx * 0.15 \}\}\
-              className="liquid-glass rounded-3xl overflow-hidden group cursor-pointer"\
-            >\
-              <div className="aspect-video relative overflow-hidden">\
-                <video\
-                  src=\{card.video\}\
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"\
-                  muted autoPlay loop playsInline preload="auto"\
-                />\
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />\
-              </div>\
-              <div className="p-6 md:p-8 relative">\
-                <div className="flex items-center justify-between mb-4">\
-                  <span className="uppercase tracking-widest text-white/40 text-xs">\{card.tag\}</span>\
-                  <div className="liquid-glass rounded-full p-2 group-hover:bg-white/10 transition-colors">\
-                    <ArrowUpRight className="w-4 h-4 text-white" />\
-                  </div>\
-                </div>\
-                <h3 className="text-white text-xl md:text-2xl mb-3 tracking-tight font-['Instrument_Serif']">\{card.title\}</h3>\
-                <p className="text-white/50 text-sm leading-relaxed">\{card.description\}</p>\
-              </div>\
-            </motion.div>\
-          ))\}\
-        </div>\
-      </div>\
-    </section>\
-  );\
-\};\
-\
-// ==========================================\
-// ROOT APP\
-// ==========================================\
-export default function App() \{\
-  return (\
-    <>\
-      <GlobalStyles />\
-      <main className="bg-black min-h-screen selection:bg-white/20 selection:text-white">\
-        <HeroSection />\
-        <AboutSection />\
-        <FeaturedVideoSection />\
-        <PhilosophySection />\
-        <ServicesSection />\
-      </main>\
-    </>\
-  );\
-\}}
+// ==========================================
+// GLOBAL STYLES (Injected directly)
+// ==========================================
+const GlobalStyles = () => (
+  <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+    /* Global Overrides */
+    body {
+      background-color: #000;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Liquid Glass Custom Component */
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.01);
+      background-blend-mode: luminosity;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: none;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0.15) 20%,
+        rgba(255, 255, 255, 0) 40%,
+        rgba(255, 255, 255, 0) 60%,
+        rgba(255, 255, 255, 0.15) 80%,
+        rgba(255, 255, 255, 0.45) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  `}</style>
+);
+
+// ==========================================
+// SECTION 1: HERO
+// ==========================================
+const HeroSection = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    let animationFrame: number;
+
+    const fadeTo = (targetOpacity: number, duration: number = 500) => {
+      const startOpacity = parseFloat(video.style.opacity || '0');
+      const startTime = performance.now();
+      
+      const animate = (time: number) => {
+        const elapsed = time - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        video.style.opacity = (startOpacity + (targetOpacity - startOpacity) * progress).toString();
+        if (progress < 1) {
+          animationFrame = requestAnimationFrame(animate);
+        }
+      };
+      animationFrame = requestAnimationFrame(animate);
+    };
+
+    const handleCanPlay = () => {
+      video.play();
+      fadeTo(1, 500);
+    };
+
+    const handleTimeUpdate = () => {
+      if (video.duration - video.currentTime <= 0.55) {
+        fadeTo(0, 500);
+      }
+    };
+
+    const handleEnded = () => {
+      video.style.opacity = '0';
+      setTimeout(() => {
+        video.currentTime = 0;
+        video.play();
+        fadeTo(1, 500);
+      }, 100);
+    };
+
+    video.addEventListener('canplay', handleCanPlay);
+    video.addEventListener('timeupdate', handleTimeUpdate);
+    video.addEventListener('ended', handleEnded);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      video.removeEventListener('canplay', handleCanPlay);
+      video.removeEventListener('timeupdate', handleTimeUpdate);
+      video.removeEventListener('ended', handleEnded);
+    };
+  }, []);
+
+  return (
+    <section className="min-h-screen relative flex flex-col overflow-hidden">
+      <video
+        ref={videoRef}
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4"
+        className="absolute inset-0 w-full h-full object-cover object-bottom"
+        style={{ opacity: 0 }}
+        muted
+        autoPlay
+        playsInline
+        preload="auto"
+      />
+
+      {/* Navbar */}
+      <nav className="relative z-20 px-6 py-6">
+        <div className="liquid-glass rounded-full max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
+          <div className="flex items-center">
+            <Globe className="w-6 h-6 text-white" />
+            <span className="ml-2 text-white font-semibold text-lg">Aura</span>
+            <div className="hidden md:flex gap-8 ml-8">
+              <a href="#features" className="text-white/80 hover:text-white text-sm font-medium transition-colors">Features</a>
+              <a href="#assessment" className="text-white/80 hover:text-white text-sm font-medium transition-colors">Assessment</a>
+              <a href="#about" className="text-white/80 hover:text-white text-sm font-medium transition-colors">About</a>
+            </div>
+          </div>
+          <div className="flex items-center gap-6">
+            <button className="text-white text-sm font-medium hover:text-white/80 transition-colors">Sign Up</button>
+            <button className="liquid-glass rounded-full px-6 py-2 text-white text-sm font-medium hover:bg-white/5 transition-colors">Login</button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Content */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-12 text-center -translate-y-[20%]">
+        <h1 className="text-7xl md:text-8xl lg:text-9xl text-white tracking-tight whitespace-nowrap font-['Instrument_Serif']">
+          Understand it then <em className="italic text-white/80">connect</em>.
+        </h1>
+        
+        <div className="mt-8 max-w-xl w-full liquid-glass rounded-full pl-6 pr-2 py-2 flex items-center gap-3">
+          <input 
+            type="email" 
+            placeholder="Enter email to start assessment" 
+            className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-white/40 text-sm"
+          />
+          <button className="bg-white rounded-full p-3 text-black hover:scale-105 transition-transform">
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
+
+        <p className="mt-6 max-w-lg text-white/80 text-sm leading-relaxed px-4">
+          Discover your true nature through our deep psychology test. Meet an AI companion tailored to your emotions—ready to listen, guide, and welcome you home.
+        </p>
+
+        <button className="mt-8 liquid-glass rounded-full px-8 py-3 text-white text-sm font-medium hover:bg-white/5 transition-colors">
+          Take the Assessment
+        </button>
+      </div>
+
+      {/* Social Icons */}
+      <div className="relative z-10 flex justify-center gap-4 pb-12">
+        <button className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all">
+          <Instagram className="w-5 h-5" />
+        </button>
+        <button className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all">
+          <Twitter className="w-5 h-5" />
+        </button>
+        <button className="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all">
+          <Globe className="w-5 h-5" />
+        </button>
+      </div>
+    </section>
+  );
+};
+
+// ==========================================
+// SECTION 2: ABOUT
+// ==========================================
+const AboutSection = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section ref={ref} className="bg-black pt-32 md:pt-44 pb-10 md:pb-14 px-6 overflow-hidden relative">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.03)_0%,_transparent_70%)] pointer-events-none" />
+      
+      <div className="max-w-6xl mx-auto relative z-10">
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+          className="text-white/40 text-sm tracking-widest uppercase mb-6"
+        >
+          About Us
+        </motion.p>
+        
+        <motion.h2 
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="text-4xl md:text-6xl lg:text-7xl text-white leading-[1.1] tracking-tight font-['Instrument_Serif']"
+        >
+          Pioneering <em className="italic text-white/60">empathy</em> for <br className="hidden md:block" />
+          minds that <em className="italic text-white/60">feel, reflect, and heal.</em>
+        </motion.h2>
+      </div>
+    </section>
+  );
+};
+
+// ==========================================
+// SECTION 3: FEATURED VIDEO
+// ==========================================
+const FeaturedVideoSection = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section ref={ref} className="bg-black pt-6 md:pt-10 pb-20 md:pb-32 px-6 overflow-hidden flex justify-center">
+      <motion.div 
+        initial={{ opacity: 0, y: 60 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
+        transition={{ duration: 0.9 }}
+        className="max-w-6xl w-full rounded-3xl overflow-hidden aspect-video relative"
+      >
+        <video
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260402_054547_9875cfc5-155a-4229-8ec8-b7ba7125cbf8.mp4"
+          className="w-full h-full object-cover"
+          muted autoPlay loop playsInline preload="auto"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+        
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 flex flex-col md:flex-row items-end justify-between gap-6">
+          <div className="liquid-glass rounded-2xl p-6 md:p-8 max-w-md w-full">
+            <p className="text-white/50 text-xs tracking-widest uppercase mb-3">Our Approach</p>
+            <p className="text-white text-sm md:text-base leading-relaxed">
+              We believe in the power of psychological attunement. Every answer you give shapes a companion that understands your joy, sadness, and every emotion in between.
+            </p>
+          </div>
+          <motion.button 
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="liquid-glass rounded-full px-8 py-3 text-white text-sm font-medium w-full md:w-auto"
+          >
+            Explore more
+          </motion.button>
+        </div>
+      </motion.div>
+    </section>
+  );
+};
+
+// ==========================================
+// SECTION 4: PHILOSOPHY
+// ==========================================
+const PhilosophySection = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section ref={ref} className="bg-black py-28 md:py-40 px-6 overflow-hidden flex justify-center">
+      <div className="max-w-6xl w-full">
+        <motion.h2 
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          transition={{ duration: 0.8 }}
+          className="text-5xl md:text-7xl lg:text-8xl text-white tracking-tight mb-16 md:mb-24 font-['Instrument_Serif']"
+        >
+          Empathy <em className="italic text-white/40">x</em> Vision
+        </motion.h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+          <motion.div 
+            initial={{ opacity: 0, x: -40 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -40 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="rounded-3xl overflow-hidden aspect-[4/3] w-full"
+          >
+            <video
+              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4"
+              className="w-full h-full object-cover"
+              muted autoPlay loop playsInline preload="auto"
+            />
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, x: 40 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="flex flex-col gap-8 md:gap-12"
+          >
+            <div>
+              <p className="text-white/40 text-xs tracking-widest uppercase mb-4">A Companion for Every Emotion</p>
+              <p className="text-white/70 text-base md:text-lg leading-relaxed">
+                Whether you are happy, excited, overthinking, or depressed, your personalized AI agent adapts to your emotional state, providing a safe, judgment-free space to share and heal.
+              </p>
+            </div>
+            
+            <div className="w-full h-px bg-white/10" />
+            
+            <div>
+              <p className="text-white/40 text-xs tracking-widest uppercase mb-4">Seamless Integration</p>
+              <p className="text-white/70 text-base md:text-lg leading-relaxed">
+                Your companion doesn't just chat. It connects with your smart home to greet you, monitors your daily activities for holistic well-being, and guides you toward a balanced life.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ==========================================
+// SECTION 5: SERVICES
+// ==========================================
+const ServicesSection = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const cards = [
+    {
+      video: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4",
+      tag: "Assessment",
+      title: "Deep Personalization",
+      description: "Answer curated psychological questions to forge an AI—male or female—perfectly aligned with your unique personality and emotional needs."
+    },
+    {
+      video: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4",
+      tag: "Integration",
+      title: "Proactive Companionship",
+      description: "From location-based smart home greetings to daily activity tracking, your companion is deeply integrated into your life to look out for you."
+    }
+  ];
+
+  return (
+    <section ref={ref} className="bg-black py-28 md:py-40 px-6 overflow-hidden relative flex justify-center">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(255,255,255,0.02)_0%,_transparent_60%)] pointer-events-none" />
+      
+      <div className="max-w-6xl w-full relative z-10">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.7 }}
+          className="flex items-center justify-between mb-12 md:mb-16"
+        >
+          <h2 className="text-3xl md:text-5xl text-white tracking-tight font-['Instrument_Serif']">What we offer</h2>
+          <span className="text-white/40 text-sm hidden md:block uppercase tracking-widest">Our services</span>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {cards.map((card, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+              transition={{ duration: 0.8, delay: idx * 0.15 }}
+              className="liquid-glass rounded-3xl overflow-hidden group cursor-pointer"
+            >
+              <div className="aspect-video relative overflow-hidden">
+                <video
+                  src={card.video}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  muted autoPlay loop playsInline preload="auto"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
+              </div>
+              <div className="p-6 md:p-8 relative">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="uppercase tracking-widest text-white/40 text-xs">{card.tag}</span>
+                  <div className="liquid-glass rounded-full p-2 group-hover:bg-white/10 transition-colors">
+                    <ArrowUpRight className="w-4 h-4 text-white" />
+                  </div>
+                </div>
+                <h3 className="text-white text-xl md:text-2xl mb-3 tracking-tight font-['Instrument_Serif']">{card.title}</h3>
+                <p className="text-white/50 text-sm leading-relaxed">{card.description}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ==========================================
+// ROOT APP
+// ==========================================
+export default function App() {
+  return (
+    <>
+      <GlobalStyles />
+      <main className="bg-black min-h-screen selection:bg-white/20 selection:text-white">
+        <HeroSection />
+        <AboutSection />
+        <FeaturedVideoSection />
+        <PhilosophySection />
+        <ServicesSection />
+      </main>
+    </>
+  );
+}
